@@ -25,4 +25,20 @@ export const users = mysqlTable("users", {
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
-// TODO: Add your tables here
+/**
+ * Campaign supporters table
+ * Stores information about people who sign up to support the campaign
+ */
+export const supporters = mysqlTable("supporters", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 255 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  village: varchar("village", { length: 100 }).notNull(),
+  priorityIssue: varchar("priorityIssue", { length: 255 }).notNull(),
+  supportType: varchar("supportType", { length: 255 }).notNull(),
+  source: varchar("source", { length: 100 }).default("campaign_website").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type Supporter = typeof supporters.$inferSelect;
+export type InsertSupporter = typeof supporters.$inferInsert;
