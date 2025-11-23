@@ -26,3 +26,13 @@
 ## New Features
 - [x] Add email redirect to Advance UK website after signup
 - [x] Customize success message to match campaign branding
+
+
+## Content Updates (New)
+- [x] Update hero section with three core issues messaging
+- [x] Replace "Our Walks" section with "No HMOs Without Community Say-So"
+- [x] Replace "Youth Services" section with "Honest, Accountable Politics"
+- [x] Replace "Honest Politics" section with "Protect What's Ours"
+- [x] Update call-to-action buttons and messaging
+- [x] Test all sections and responsive design
+- [x] Push updated website to Git

@@ -1,15 +1,13 @@
 import { useState, useEffect } from 'react';
 import { 
-  Trees, 
-  Users, 
-  Scale, 
   Menu, 
   X, 
   CheckCircle,
-  Footprints,
-  Lightbulb,
-  AlertTriangle,
-  BookOpen,
+  Home,
+  AlertCircle,
+  Users,
+  Shield,
+  TreePine,
 } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,7 +16,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 
-export default function Home() {
+export default function CampaignHome() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -27,7 +25,7 @@ export default function Home() {
     name: '',
     email: '',
     village: 'Stoneclough',
-    priorityIssue: 'Canal & River Improvements',
+    priorityIssue: 'HMOs Without Community Say-So',
     supportType: 'I pledge my vote',
   });
 
@@ -41,7 +39,7 @@ export default function Home() {
         name: '', 
         email: '', 
         village: 'Stoneclough', 
-        priorityIssue: 'Canal & River Improvements', 
+        priorityIssue: 'HMOs Without Community Say-So', 
         supportType: 'I pledge my vote' 
       });
       // Redirect to Advance UK website after 2 seconds
@@ -102,10 +100,10 @@ export default function Home() {
 
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-8">
-            {['Our Walks', 'Youth', 'Honest Politics'].map((item) => (
+            {['HMOs', 'Politics', 'Community'].map((item) => (
               <button 
                 key={item}
-                onClick={() => scrollToSection(item.toLowerCase().replace(' ', '-'))} 
+                onClick={() => scrollToSection(item.toLowerCase())} 
                 className={`text-sm font-bold uppercase tracking-wide hover:text-red-600 transition-colors ${scrolled ? 'text-slate-700' : 'text-slate-200'}`}
               >
                 {item}
@@ -115,7 +113,7 @@ export default function Home() {
               onClick={() => scrollToSection('join')} 
               className="bg-red-700 hover:bg-red-800 text-white px-6 py-2 rounded font-bold uppercase tracking-wider transition shadow-md"
             >
-              Join The Fight
+              Support
             </Button>
           </div>
 
@@ -128,14 +126,14 @@ export default function Home() {
         {/* Mobile Menu Dropdown */}
         {isMenuOpen && (
           <div className="absolute top-0 left-0 w-full h-screen bg-blue-900 flex flex-col items-center justify-center gap-8 text-xl md:hidden z-40">
-            <button onClick={() => scrollToSection('our-walks')} className="font-bold text-white uppercase">Our Walks</button>
-            <button onClick={() => scrollToSection('youth')} className="font-bold text-white uppercase">Youth Services</button>
-            <button onClick={() => scrollToSection('honest-politics')} className="font-bold text-white uppercase">Honest Politics</button>
+            <button onClick={() => scrollToSection('hmos')} className="font-bold text-white uppercase">HMOs</button>
+            <button onClick={() => scrollToSection('politics')} className="font-bold text-white uppercase">Politics</button>
+            <button onClick={() => scrollToSection('community')} className="font-bold text-white uppercase">Community</button>
             <Button 
               onClick={() => scrollToSection('join')} 
               className="bg-red-600 text-white px-8 py-3 rounded font-bold uppercase"
             >
-              Join the Fight
+              Support
             </Button>
           </div>
         )}
@@ -150,27 +148,27 @@ export default function Home() {
         <div className="relative z-10 container mx-auto px-4 grid md:grid-cols-12 gap-12 items-center">
           <div className="md:col-span-8 text-center md:text-left">
             <div className="inline-flex items-center gap-2 px-4 py-1 mb-6 border-l-4 border-red-600 bg-blue-800/50 backdrop-blur-md">
-              <span className="text-white font-bold tracking-wider uppercase text-sm">Stoneclough • Prestolee • Ringley</span>
+              <span className="text-white font-bold tracking-wider uppercase text-sm">Stoneclough • Prestolee • Ringley • Kearsley</span>
             </div>
             
             <h1 className="text-5xl md:text-7xl font-black text-white mb-6 leading-tight">
-              RESTORE OUR <br/>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-white">RIVERSIDE PRIDE.</span>
+              TAKE BACK <br/>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-white">OUR WARD.</span>
             </h1>
             
             <p className="text-xl text-blue-100 mb-10 max-w-2xl font-medium leading-relaxed">
-              Our canals and walks should be our jewel, not a safety hazard.
+              Your councillors have more power over your daily life than Westminster ever will.
               <br />
-              Our youth need real opportunities, not locked doors.
+              It's time for someone who actually speaks for you.
               <br />
-              <span className="text-white font-bold border-b-2 border-red-600 pb-0.5">It is time for honest politics.</span>
+              <span className="text-white font-bold border-b-2 border-red-600 pb-0.5">Three issues. Three solutions. Real change.</span>
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
               <Button onClick={() => scrollToSection('join')} className="bg-red-700 hover:bg-red-800 text-white px-8 py-4 rounded font-bold uppercase tracking-widest transition shadow-lg border-b-4 border-red-900">
-                Stand With Jack
+                Support This Campaign
               </Button>
-              <Button onClick={() => scrollToSection('our-walks')} variant="outline" className="border-2 border-blue-300 hover:border-white text-blue-100 hover:text-white px-8 py-4 rounded font-bold uppercase tracking-widest transition bg-transparent">
+              <Button onClick={() => scrollToSection('hmos')} variant="outline" className="border-2 border-blue-300 hover:border-white text-blue-100 hover:text-white px-8 py-4 rounded font-bold uppercase tracking-widest transition bg-transparent">
                 See The Plan
               </Button>
             </div>
@@ -178,46 +176,56 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Pillar 1: The Green Network (Canals & Walks) */}
-      <section id="our-walks" className="py-20 bg-white">
+      {/* Issue 1: HMOs */}
+      <section id="hmos" className="py-20 bg-white">
         <div className="max-w-6xl mx-auto px-4">
           <div className="flex flex-col md:flex-row gap-12 items-center mb-16">
             <div className="md:w-1/2">
               <div className="inline-block p-3 bg-blue-100 rounded-full text-blue-800 mb-4">
-                <Footprints size={32} />
+                <Home className="w-8 h-8" />
               </div>
-              <h2 className="text-4xl font-black text-blue-900 mb-6 uppercase">Reclaiming Our <br/><span className="text-red-700">Walks & Waterways</span></h2>
+              <h2 className="text-4xl font-black text-blue-900 mb-6 uppercase">No HMOs <br/><span className="text-red-700">Without Community Say-So</span></h2>
               <p className="text-lg text-slate-700 mb-6 leading-relaxed">
-                The canal towpath and river walks are the veins of our villages. In our recent survey, you told us they are your most valued asset—but you also told us you feel unsafe using them.
+                Our riverside villages cannot survive uncontrolled development. For years, decisions have been made over our heads, not with us. HMOs reshape the character of a village overnight.
               </p>
               <div className="bg-slate-50 border-l-4 border-red-600 p-4 mb-6">
-                <p className="italic text-slate-600 font-medium">"Better lighting for evening use... it's a lovely village but lacks safe connections."</p>
-                <p className="text-xs text-slate-500 mt-2 uppercase font-bold">— Local Resident Survey Response</p>
+                <p className="font-bold text-slate-800 mb-2">HMOs bring:</p>
+                <ul className="text-sm text-slate-600 space-y-1">
+                  <li>• Increased traffic and parking pressures</li>
+                  <li>• Overcrowding and strain on schools and GPs</li>
+                  <li>• Loss of family homes</li>
+                  <li>• Reduced safety and community stability</li>
+                </ul>
+              </div>
+              <div className="bg-red-50 border-l-4 border-red-600 p-4 mb-6">
+                <p className="font-bold text-red-900 mb-3">My Commitment:</p>
+                <p className="text-slate-800 font-medium">A binding "Community Greenlight Rule" — nothing happens here without your consent.</p>
               </div>
               <ul className="space-y-4">
                 <li className="flex items-start gap-3">
                   <CheckCircle className="text-green-600 shrink-0 mt-1" />
-                  <span className="text-slate-800 font-medium"><strong>Smart Lighting:</strong> Install non-intrusive, motion-sensitive lighting on key towpath sections for evening safety.</span>
+                  <span className="text-slate-800 font-medium"><strong>No HMOs</strong> without community approval</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle className="text-green-600 shrink-0 mt-1" />
-                  <span className="text-slate-800 font-medium"><strong>Path Restoration:</strong> Fix the muddy, eroded sections that make the river path inaccessible for elderly residents and prams.</span>
+                  <span className="text-slate-800 font-medium"><strong>No conversions</strong> that harm neighbourhood character</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle className="text-green-600 shrink-0 mt-1" />
-                  <span className="text-slate-800 font-medium"><strong>Green Guardians:</strong> Establish an official, council-backed "Friends of the Riverside" group with funding for tools and maintenance.</span>
+                  <span className="text-slate-800 font-medium"><strong>No density increases</strong> without your say</span>
                 </li>
               </ul>
             </div>
             <div className="md:w-1/2">
-                <div className="aspect-square bg-slate-100 rounded-2xl relative overflow-hidden border border-slate-200 shadow-xl">
-                    <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-50"></div>
-                    <div className="absolute top-1/4 -left-12 w-96 h-12 bg-blue-500 rotate-12 opacity-20 blur-xl"></div>
-                    <div className="absolute bottom-1/4 -right-12 w-96 h-12 bg-teal-500 -rotate-12 opacity-20 blur-xl"></div>
+                <div className="aspect-square bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl relative overflow-hidden border border-slate-200 shadow-xl">
+                    <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-30"></div>
+                    <div className="absolute top-1/4 -left-12 w-96 h-12 bg-red-500 rotate-12 opacity-15 blur-xl"></div>
+                    <div className="absolute bottom-1/4 -right-12 w-96 h-12 bg-blue-500 -rotate-12 opacity-15 blur-xl"></div>
                     <div className="absolute inset-0 flex items-center justify-center">
                         <div className="text-center p-8">
-                            <Trees size={64} className="text-blue-800 mx-auto mb-4" />
-                            <h3 className="text-2xl font-bold text-blue-900">Connecting Stoneclough, Prestolee & Ringley</h3>
+                            <Home size={64} className="text-blue-800 mx-auto mb-4" />
+                            <h3 className="text-2xl font-bold text-blue-900">Protect Our Communities</h3>
+                            <p className="text-sm text-slate-600 mt-2">Community power over local development</p>
                         </div>
                     </div>
                 </div>
@@ -226,96 +234,96 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Pillar 2: Youth Services */}
-      <section id="youth" className="py-20 bg-slate-100 border-y border-slate-200">
+      {/* Issue 2: Honest Politics */}
+      <section id="politics" className="py-20 bg-slate-100 border-y border-slate-200">
         <div className="max-w-6xl mx-auto px-4">
            <div className="flex flex-col md:flex-row-reverse gap-12 items-center">
             <div className="md:w-1/2">
               <div className="inline-block p-3 bg-red-100 rounded-full text-red-700 mb-4">
-                <Users size={32} />
+                <AlertCircle className="w-8 h-8" />
               </div>
-              <h2 className="text-4xl font-black text-blue-900 mb-6 uppercase">Investing in <br/><span className="text-red-700">Our Youth</span></h2>
+              <h2 className="text-4xl font-black text-blue-900 mb-6 uppercase">Honest, Accountable <br/><span className="text-red-700">Politics</span></h2>
               <p className="text-lg text-slate-700 mb-6 leading-relaxed">
-                "Boredom leads to trouble." It's what every parent in Stoneclough tells me. With Zacs closed and facilities dwindling, our young people have nowhere to go.
+                People are tired of being ignored, lied to, and treated as a nuisance. Kearsley Ward has three councillors, yet only one part of the ward gets consistent attention — and it isn't Stoneclough, Prestolee, or Ringley.
               </p>
               <p className="text-lg text-slate-700 mb-8 leading-relaxed">
-                We don't just need a room with a ping-pong table. We need to give them a future.
+                Your voice matters. Your village matters. Your concerns matter.
               </p>
               <div className="grid grid-cols-1 gap-4">
                 <div className="bg-white p-6 rounded-lg shadow-sm border border-slate-200 flex gap-4 items-start">
-                    <Lightbulb className="text-blue-600 shrink-0" />
+                    <Users className="text-blue-600 shrink-0 mt-1 w-5 h-5" />
                     <div>
-                        <h4 className="font-bold text-blue-900">The Skills Hub</h4>
-                        <p className="text-sm text-slate-600">A dedicated space for workshops: coding, bike repair, carpentry, and digital media. Let's turn "boredom" into "building."</p>
+                        <h4 className="font-bold text-blue-900">Full Financial Transparency</h4>
+                        <p className="text-sm text-slate-600">Real-time tracking of how your council tax is spent in the ward.</p>
                     </div>
                 </div>
                 <div className="bg-white p-6 rounded-lg shadow-sm border border-slate-200 flex gap-4 items-start">
-                    <Users className="text-blue-600 shrink-0" />
+                    <AlertCircle className="text-blue-600 shrink-0 mt-1 w-5 h-5" />
                     <div>
-                        <h4 className="font-bold text-blue-900">Mentorship Network</h4>
-                        <p className="text-sm text-slate-600">Connecting local tradespeople and professionals with youth who want to learn a craft.</p>
+                        <h4 className="font-bold text-blue-900">Real Councillor Accountability</h4>
+                        <p className="text-sm text-slate-600">End the culture of silent voting and rubber-stamping. Speak plainly. Act decisively.</p>
                     </div>
                 </div>
               </div>
             </div>
             <div className="md:w-1/2">
                  <div className="bg-blue-900 text-white p-8 rounded-2xl shadow-2xl">
-                    <h3 className="text-2xl font-bold mb-6 border-b border-blue-700 pb-4">What You Asked For:</h3>
+                    <h3 className="text-2xl font-bold mb-6 border-b border-blue-700 pb-4">Why Local Elections Matter:</h3>
                     <div className="space-y-4">
-                        <div className="flex justify-between items-center">
-                            <span>Youth Clubs / Activities</span>
-                            <span className="font-bold text-red-400">High Priority</span>
+                        <div className="flex justify-between items-start">
+                            <span className="font-medium">Planning & Housing Decisions</span>
+                        </div>
+                        <div className="w-full bg-blue-800 h-2 rounded-full"><div className="bg-red-500 h-2 rounded-full w-[95%]"></div></div>
+                        
+                        <div className="flex justify-between items-start mt-6">
+                            <span className="font-medium">Greenbelt & Land Protection</span>
+                        </div>
+                        <div className="w-full bg-blue-800 h-2 rounded-full"><div className="bg-red-500 h-2 rounded-full w-[90%]"></div></div>
+
+                        <div className="flex justify-between items-start mt-6">
+                            <span className="font-medium">Community Safety & Services</span>
                         </div>
                         <div className="w-full bg-blue-800 h-2 rounded-full"><div className="bg-red-500 h-2 rounded-full w-[85%]"></div></div>
-                        
-                        <div className="flex justify-between items-center mt-4">
-                            <span>Practical Skills Workshops</span>
-                            <span className="font-bold text-red-400">High Priority</span>
-                        </div>
-                        <div className="w-full bg-blue-800 h-2 rounded-full"><div className="bg-red-500 h-2 rounded-full w-[70%]"></div></div>
-
-                        <div className="flex justify-between items-center mt-4">
-                            <span>Safe Social Spaces</span>
-                            <span className="font-bold text-red-400">High Priority</span>
-                        </div>
-                        <div className="w-full bg-blue-800 h-2 rounded-full"><div className="bg-red-500 h-2 rounded-full w-[75%]"></div></div>
                     </div>
-                    <p className="text-xs text-blue-300 mt-6">*Based on Community Deep Dive Survey Data</p>
+                    <p className="text-sm text-blue-300 mt-8 italic">Your councillors have more direct impact on your daily life than Westminster ever will.</p>
                  </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Pillar 3: Honest Politics */}
-      <section id="honest-politics" className="py-20 bg-white">
+      {/* Issue 3: Community Protection */}
+      <section id="community" className="py-20 bg-white">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <div className="inline-block p-3 bg-slate-100 rounded-full text-slate-800 mb-4">
-            <Scale size={32} />
+            <Shield size={32} />
           </div>
-          <h2 className="text-4xl font-black text-blue-900 mb-6 uppercase">Honest Politics.<br/><span className="text-red-700">Local Accountability.</span></h2>
+          <h2 className="text-4xl font-black text-blue-900 mb-6 uppercase">Protect What's Ours<br/><span className="text-red-700">Land, Greenspace, Character, Community</span></h2>
           <p className="text-xl text-slate-600 mb-10 leading-relaxed">
-            Residents feel ignored. Decisions are made behind closed doors.
-            <br/>
-            I am committing to a radical new standard of transparency.
+            The council has sold too much of our land already. Developers see Stoneclough and Prestolee as "easy pickings." Every sale chips away at our local identity.
           </p>
           
-          <div className="grid md:grid-cols-3 gap-6 text-left">
+          <div className="grid md:grid-cols-3 gap-6 text-left mb-12">
              <div className="bg-slate-50 p-6 rounded-xl border border-slate-200">
-                <BookOpen className="text-red-700 mb-3" size={28} />
-                <h4 className="font-bold text-blue-900 mb-2">The Public Ledger</h4>
-                <p className="text-sm text-slate-600">An online tracker showing exactly how our council tax is spent in the ward, updated monthly.</p>
+                <TreePine className="text-red-700 mb-3 w-7 h-7" />
+                <h4 className="font-bold text-blue-900 mb-2">Community Land Power</h4>
+                <p className="text-sm text-slate-600">Community power over local land decisions. No more silent sales.</p>
              </div>
              <div className="bg-slate-50 p-6 rounded-xl border border-slate-200">
-                <AlertTriangle className="text-red-700 mb-3" size={28} />
-                <h4 className="font-bold text-blue-900 mb-2">Report & Repair</h4>
-                <p className="text-sm text-slate-600">Direct action on the "hotspots" you identified: Speeding at The Grapes and Fly-tipping on Hulme Road.</p>
+                <Shield className="text-red-700 mb-3 w-7 h-7" />
+                <h4 className="font-bold text-blue-900 mb-2">Right to Bid & Challenge</h4>
+                <p className="text-sm text-slate-600">Used properly to protect community assets and green spaces.</p>
              </div>
              <div className="bg-slate-50 p-6 rounded-xl border border-slate-200">
                 <Users className="text-red-700 mb-3" size={28} />
-                <h4 className="font-bold text-blue-900 mb-2">Village Meetings</h4>
-                <p className="text-sm text-slate-600">Quarterly town halls in Stoneclough, Prestolee, and Ringley. No hiding.</p>
+                <h4 className="font-bold text-blue-900 mb-2">Community-Led Planning</h4>
+                <p className="text-sm text-slate-600">Protection of our riverbank, quarries, and historic routes.</p>
              </div>
+          </div>
+
+          <div className="bg-red-50 border-l-4 border-red-600 p-6 rounded">
+            <p className="text-lg font-bold text-red-900 mb-2">We deserve the right to protect what's ours.</p>
+            <p className="text-slate-700">Not watch it be traded away to developers and distant councils.</p>
           </div>
         </div>
       </section>
@@ -327,26 +335,26 @@ export default function Home() {
             
             <div className="p-10 bg-blue-950 relative overflow-hidden flex flex-col justify-center">
               <div className="absolute top-0 right-0 w-64 h-64 bg-red-600 rounded-full blur-3xl opacity-10 transform translate-x-1/2 -translate-y-1/2"></div>
-              <h2 className="text-4xl font-black uppercase mb-6 relative z-10">Let's Get To Work.</h2>
+              <h2 className="text-4xl font-black uppercase mb-6 relative z-10">Join the Fight.</h2>
               <p className="text-blue-200 mb-8 text-lg relative z-10">
-                We have the data. We know the problems. Now we need the political will to fix them.
+                We have the data. We know the problems. Now we need your voice to demand real change.
               </p>
               <div className="space-y-4 relative z-10">
                  <div className="flex items-center gap-3 text-blue-100">
-                    <CheckCircle className="text-red-500" /> <span>Protect our Green Spaces</span>
+                    <CheckCircle className="text-red-500" /> <span>Stop uncontrolled HMO development</span>
                  </div>
                  <div className="flex items-center gap-3 text-blue-100">
-                    <CheckCircle className="text-red-500" /> <span>Build facilities for our Youth</span>
+                    <CheckCircle className="text-red-500" /> <span>Demand honest, accountable politics</span>
                  </div>
                  <div className="flex items-center gap-3 text-blue-100">
-                    <CheckCircle className="text-red-500" /> <span>Demand Honest Politics</span>
+                    <CheckCircle className="text-red-500" /> <span>Protect our land and greenspace</span>
                  </div>
               </div>
             </div>
 
             <div className="p-10 bg-white text-slate-900">
               <form onSubmit={handleSubmit} className="space-y-5">
-                <h3 className="text-2xl font-bold text-blue-900 uppercase mb-4">Join the Campaign</h3>
+                <h3 className="text-2xl font-bold text-blue-900 uppercase mb-4">Support This Campaign</h3>
                 
                 <div>
                   <Label htmlFor="name" className="text-xs font-bold text-slate-500 uppercase mb-1">Full Name</Label>
@@ -391,6 +399,7 @@ export default function Home() {
                           <SelectItem value="Stoneclough">Stoneclough</SelectItem>
                           <SelectItem value="Prestolee">Prestolee</SelectItem>
                           <SelectItem value="Ringley">Ringley</SelectItem>
+                          <SelectItem value="Kearsley">Kearsley</SelectItem>
                           <SelectItem value="Other">Other</SelectItem>
                         </SelectContent>
                       </Select>
@@ -406,10 +415,10 @@ export default function Home() {
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="Canal & River Improvements">Canal & River Walks</SelectItem>
-                          <SelectItem value="Youth Services">Youth Services</SelectItem>
-                          <SelectItem value="Road Safety (Speeding)">Road Safety</SelectItem>
-                          <SelectItem value="Honest Politics">Honest Politics</SelectItem>
+                          <SelectItem value="HMOs Without Community Say-So">HMOs & Development</SelectItem>
+                          <SelectItem value="Honest, Accountable Politics">Honest Politics</SelectItem>
+                          <SelectItem value="Protect What's Ours">Community Protection</SelectItem>
+                          <SelectItem value="All Three Issues">All Three Issues</SelectItem>
                         </SelectContent>
                       </Select>
                   </div>
@@ -429,6 +438,7 @@ export default function Home() {
                       <SelectItem value="I pledge my vote">I pledge my vote</SelectItem>
                       <SelectItem value="I can deliver leaflets">I can deliver leaflets</SelectItem>
                       <SelectItem value="I can display a poster">I can display a poster</SelectItem>
+                      <SelectItem value="I want to volunteer">I want to volunteer</SelectItem>
                       <SelectItem value="I want to donate">I want to donate</SelectItem>
                     </SelectContent>
                   </Select>
@@ -452,7 +462,7 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="text-center md:text-left">
             <h4 className="text-white font-bold text-xl uppercase tracking-wider">Jack Tebay</h4>
-            <p className="text-sm text-red-500 font-bold uppercase">Advance UK • Riverside Villages</p>
+            <p className="text-sm text-red-500 font-bold uppercase">Advance UK • Kearsley Ward</p>
             <p className="text-xs mt-2 opacity-60 max-w-md">
               Promoted by Jack Tebay. Data collected in compliance with GDPR for the purpose of local political campaigning and community improvement.
             </p>
