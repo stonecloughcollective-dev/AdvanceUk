@@ -25,7 +25,7 @@ export default function CampaignHome() {
     name: '',
     email: '',
     village: 'Stoneclough',
-    priorityIssue: 'HMOs Without Community Say-So',
+    priorityIssue: 'HMOs & Housing',
     supportType: 'I pledge my vote',
   });
 
@@ -39,7 +39,7 @@ export default function CampaignHome() {
         name: '', 
         email: '', 
         village: 'Stoneclough', 
-        priorityIssue: 'HMOs Without Community Say-So', 
+        priorityIssue: 'HMOs & Housing', 
         supportType: 'I pledge my vote' 
       });
       // Redirect to Advance UK website after 2 seconds
@@ -100,7 +100,7 @@ export default function CampaignHome() {
 
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-8">
-            {['HMOs', 'Politics', 'Community'].map((item) => (
+            {['Housing', 'Politics', 'Community'].map((item) => (
               <button 
                 key={item}
                 onClick={() => scrollToSection(item.toLowerCase())} 
@@ -126,7 +126,7 @@ export default function CampaignHome() {
         {/* Mobile Menu Dropdown */}
         {isMenuOpen && (
           <div className="absolute top-0 left-0 w-full h-screen bg-blue-900 flex flex-col items-center justify-center gap-8 text-xl md:hidden z-40">
-            <button onClick={() => scrollToSection('hmos')} className="font-bold text-white uppercase">HMOs</button>
+            <button onClick={() => scrollToSection('housing')} className="font-bold text-white uppercase">Housing</button>
             <button onClick={() => scrollToSection('politics')} className="font-bold text-white uppercase">Politics</button>
             <button onClick={() => scrollToSection('community')} className="font-bold text-white uppercase">Community</button>
             <Button 
@@ -157,18 +157,18 @@ export default function CampaignHome() {
             </h1>
             
             <p className="text-xl text-blue-100 mb-10 max-w-2xl font-medium leading-relaxed">
-              Your councillors have more power over your daily life than Westminster ever will.
+              Stoneclough, Prestolee, and Ringley deserve real representation.
               <br />
-              It's time for someone who actually speaks for you.
+              Not decisions made without us.
               <br />
-              <span className="text-white font-bold border-b-2 border-red-600 pb-0.5">Three issues. Three solutions. Real change.</span>
+              <span className="text-white font-bold border-b-2 border-red-600 pb-0.5">Three issues. Real solutions. Your voice.</span>
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
               <Button onClick={() => scrollToSection('join')} className="bg-red-700 hover:bg-red-800 text-white px-8 py-4 rounded font-bold uppercase tracking-widest transition shadow-lg border-b-4 border-red-900">
                 Support This Campaign
               </Button>
-              <Button onClick={() => scrollToSection('hmos')} variant="outline" className="border-2 border-blue-300 hover:border-white text-blue-100 hover:text-white px-8 py-4 rounded font-bold uppercase tracking-widest transition bg-transparent">
+              <Button onClick={() => scrollToSection('housing')} variant="outline" className="border-2 border-blue-300 hover:border-white text-blue-100 hover:text-white px-8 py-4 rounded font-bold uppercase tracking-widest transition bg-transparent">
                 See The Plan
               </Button>
             </div>
@@ -176,45 +176,36 @@ export default function CampaignHome() {
         </div>
       </header>
 
-      {/* Issue 1: HMOs */}
-      <section id="hmos" className="py-20 bg-white">
+      {/* Issue 1: Housing & HMOs */}
+      <section id="housing" className="py-20 bg-white">
         <div className="max-w-6xl mx-auto px-4">
           <div className="flex flex-col md:flex-row gap-12 items-center mb-16">
             <div className="md:w-1/2">
               <div className="inline-block p-3 bg-blue-100 rounded-full text-blue-800 mb-4">
                 <Home className="w-8 h-8" />
               </div>
-              <h2 className="text-4xl font-black text-blue-900 mb-6 uppercase">No HMOs <br/><span className="text-red-700">Without Community Say-So</span></h2>
+              <h2 className="text-4xl font-black text-blue-900 mb-6 uppercase">No More HMOs <br/><span className="text-red-700">Creeping In</span></h2>
               <p className="text-lg text-slate-700 mb-6 leading-relaxed">
-                Our riverside villages cannot survive uncontrolled development. For years, decisions have been made over our heads, not with us. HMOs reshape the character of a village overnight.
+                Stoneclough, Prestolee, and Ringley are small riverbank villages with a tight, historical community. But we are increasingly facing HMO conversions, density creep, and speculative landlord acquisitions.
               </p>
               <div className="bg-slate-50 border-l-4 border-red-600 p-4 mb-6">
-                <p className="font-bold text-slate-800 mb-2">HMOs bring:</p>
+                <p className="font-bold text-slate-800 mb-2">The Reality:</p>
                 <ul className="text-sm text-slate-600 space-y-1">
-                  <li>• Increased traffic and parking pressures</li>
-                  <li>• Overcrowding and strain on schools and GPs</li>
-                  <li>• Loss of family homes</li>
-                  <li>• Reduced safety and community stability</li>
+                  <li>• Every HMO shifts our demographics, safety, and stability</li>
+                  <li>• Local families cannot stay here</li>
+                  <li>• Generations are being separated because they cannot afford to remain</li>
+                  <li>• Planning ignores village identity</li>
                 </ul>
               </div>
               <div className="bg-red-50 border-l-4 border-red-600 p-4 mb-6">
-                <p className="font-bold text-red-900 mb-3">My Commitment:</p>
-                <p className="text-slate-800 font-medium">A binding "Community Greenlight Rule" — nothing happens here without your consent.</p>
+                <p className="font-bold text-red-900 mb-3">What We Need:</p>
+                <ul className="text-slate-800 font-medium space-y-2">
+                  <li>✔ Homes for local people first</li>
+                  <li>✔ Family-sized housing, not investor units</li>
+                  <li>✔ Community say-so over every major change</li>
+                </ul>
               </div>
-              <ul className="space-y-4">
-                <li className="flex items-start gap-3">
-                  <CheckCircle className="text-green-600 shrink-0 mt-1" />
-                  <span className="text-slate-800 font-medium"><strong>No HMOs</strong> without community approval</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <CheckCircle className="text-green-600 shrink-0 mt-1" />
-                  <span className="text-slate-800 font-medium"><strong>No conversions</strong> that harm neighbourhood character</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <CheckCircle className="text-green-600 shrink-0 mt-1" />
-                  <span className="text-slate-800 font-medium"><strong>No density increases</strong> without your say</span>
-                </li>
-              </ul>
+              <p className="text-slate-700 font-medium italic">No more decisions made without the people who live here.</p>
             </div>
             <div className="md:w-1/2">
                 <div className="aspect-square bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl relative overflow-hidden border border-slate-200 shadow-xl">
@@ -223,8 +214,8 @@ export default function CampaignHome() {
                     <div className="absolute bottom-1/4 -right-12 w-96 h-12 bg-blue-500 -rotate-12 opacity-15 blur-xl"></div>
                     <div className="absolute inset-0 flex items-center justify-center">
                         <div className="text-center p-8">
-                            <Home size={64} className="text-blue-800 mx-auto mb-4" />
-                            <h3 className="text-2xl font-bold text-blue-900">Protect Our Communities</h3>
+                            <Home className="w-16 h-16 text-blue-800 mx-auto mb-4" />
+                            <h3 className="text-2xl font-bold text-blue-900">Our Villages Decide</h3>
                             <p className="text-sm text-slate-600 mt-2">Community power over local development</p>
                         </div>
                     </div>
@@ -244,24 +235,26 @@ export default function CampaignHome() {
               </div>
               <h2 className="text-4xl font-black text-blue-900 mb-6 uppercase">Honest, Accountable <br/><span className="text-red-700">Politics</span></h2>
               <p className="text-lg text-slate-700 mb-6 leading-relaxed">
-                People are tired of being ignored, lied to, and treated as a nuisance. Kearsley Ward has three councillors, yet only one part of the ward gets consistent attention — and it isn't Stoneclough, Prestolee, or Ringley.
+                Kearsley Ward has three councillors, yet Stoneclough, Prestolee, and Ringley rarely receive full representation.
               </p>
-              <p className="text-lg text-slate-700 mb-8 leading-relaxed">
-                Your voice matters. Your village matters. Your concerns matter.
-              </p>
+              <div className="bg-red-50 border-l-4 border-red-600 p-4 mb-6">
+                <p className="font-bold text-red-900 mb-3">Here is the truth residents already know:</p>
+                <p className="text-slate-800 font-medium mb-3">We get nothing given to us by the council.</p>
+                <p className="text-slate-700">Everything that does get done is done by volunteers. Our footpaths are clean because volunteers do it. Our community spaces are maintained because residents step up. Our improvements come from people with pride — not Town Hall.</p>
+              </div>
               <div className="grid grid-cols-1 gap-4">
                 <div className="bg-white p-6 rounded-lg shadow-sm border border-slate-200 flex gap-4 items-start">
                     <Users className="text-blue-600 shrink-0 mt-1 w-5 h-5" />
                     <div>
-                        <h4 className="font-bold text-blue-900">Full Financial Transparency</h4>
-                        <p className="text-sm text-slate-600">Real-time tracking of how your council tax is spent in the ward.</p>
+                        <h4 className="font-bold text-blue-900">Speak Directly for You</h4>
+                        <p className="text-sm text-slate-600">Challenge the borough when they fail us. Insist that funding reaches our villages.</p>
                     </div>
                 </div>
                 <div className="bg-white p-6 rounded-lg shadow-sm border border-slate-200 flex gap-4 items-start">
                     <AlertCircle className="text-blue-600 shrink-0 mt-1 w-5 h-5" />
                     <div>
-                        <h4 className="font-bold text-blue-900">Real Councillor Accountability</h4>
-                        <p className="text-sm text-slate-600">End the culture of silent voting and rubber-stamping. Speak plainly. Act decisively.</p>
+                        <h4 className="font-bold text-blue-900">Full Transparency</h4>
+                        <p className="text-sm text-slate-600">Report every vote, every decision, every meeting outcome. No silence. No excuses.</p>
                     </div>
                 </div>
               </div>
@@ -271,21 +264,21 @@ export default function CampaignHome() {
                     <h3 className="text-2xl font-bold mb-6 border-b border-blue-700 pb-4">Why Local Elections Matter:</h3>
                     <div className="space-y-4">
                         <div className="flex justify-between items-start">
-                            <span className="font-medium">Planning & Housing Decisions</span>
+                            <span className="font-medium">Where Money Goes</span>
                         </div>
                         <div className="w-full bg-blue-800 h-2 rounded-full"><div className="bg-red-500 h-2 rounded-full w-[95%]"></div></div>
                         
                         <div className="flex justify-between items-start mt-6">
-                            <span className="font-medium">Greenbelt & Land Protection</span>
+                            <span className="font-medium">What Gets Built</span>
                         </div>
                         <div className="w-full bg-blue-800 h-2 rounded-full"><div className="bg-red-500 h-2 rounded-full w-[90%]"></div></div>
 
                         <div className="flex justify-between items-start mt-6">
-                            <span className="font-medium">Community Safety & Services</span>
+                            <span className="font-medium">Street Safety & Services</span>
                         </div>
                         <div className="w-full bg-blue-800 h-2 rounded-full"><div className="bg-red-500 h-2 rounded-full w-[85%]"></div></div>
                     </div>
-                    <p className="text-sm text-blue-300 mt-8 italic">Your councillors have more direct impact on your daily life than Westminster ever will.</p>
+                    <p className="text-sm text-blue-300 mt-8 italic">If we don't vote, decisions are made for us. If we choose someone who fights for us, decisions are made with us.</p>
                  </div>
             </div>
           </div>
@@ -296,34 +289,34 @@ export default function CampaignHome() {
       <section id="community" className="py-20 bg-white">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <div className="inline-block p-3 bg-slate-100 rounded-full text-slate-800 mb-4">
-            <Shield size={32} />
+            <Shield className="w-8 h-8" />
           </div>
-          <h2 className="text-4xl font-black text-blue-900 mb-6 uppercase">Protect What's Ours<br/><span className="text-red-700">Land, Greenspace, Character, Community</span></h2>
+          <h2 className="text-4xl font-black text-blue-900 mb-6 uppercase">Protect What's Ours<br/><span className="text-red-700">Greenspace, Safety, Village Identity</span></h2>
           <p className="text-xl text-slate-600 mb-10 leading-relaxed">
-            The council has sold too much of our land already. Developers see Stoneclough and Prestolee as "easy pickings." Every sale chips away at our local identity.
+            Our river, landscapes, wildlife, woods, bridges, footpaths, and local heritage are worth fighting for. But they are under pressure from reduced services, poor maintenance, antisocial impacts, and traffic displacement.
           </p>
           
           <div className="grid md:grid-cols-3 gap-6 text-left mb-12">
              <div className="bg-slate-50 p-6 rounded-xl border border-slate-200">
                 <TreePine className="text-red-700 mb-3 w-7 h-7" />
-                <h4 className="font-bold text-blue-900 mb-2">Community Land Power</h4>
-                <p className="text-sm text-slate-600">Community power over local land decisions. No more silent sales.</p>
+                <h4 className="font-bold text-blue-900 mb-2">Secure Funding</h4>
+                <p className="text-sm text-slate-600">Bring grants and support to our volunteer groups. Bring services back to the village.</p>
              </div>
              <div className="bg-slate-50 p-6 rounded-xl border border-slate-200">
                 <Shield className="text-red-700 mb-3 w-7 h-7" />
-                <h4 className="font-bold text-blue-900 mb-2">Right to Bid & Challenge</h4>
-                <p className="text-sm text-slate-600">Used properly to protect community assets and green spaces.</p>
+                <h4 className="font-bold text-blue-900 mb-2">Protect Greenspace</h4>
+                <p className="text-sm text-slate-600">Through planning and policy. Improve child-friendly infrastructure and walking routes.</p>
              </div>
              <div className="bg-slate-50 p-6 rounded-xl border border-slate-200">
-                <Users className="text-red-700 mb-3" size={28} />
-                <h4 className="font-bold text-blue-900 mb-2">Community-Led Planning</h4>
-                <p className="text-sm text-slate-600">Protection of our riverbank, quarries, and historic routes.</p>
+                <Users className="text-red-700 mb-3 w-5 h-5" />
+                <h4 className="font-bold text-blue-900 mb-2">Community-Led</h4>
+                <p className="text-sm text-slate-600">Support environmental clean-ups and conservation. Champion community management of local assets.</p>
              </div>
           </div>
 
           <div className="bg-red-50 border-l-4 border-red-600 p-6 rounded">
-            <p className="text-lg font-bold text-red-900 mb-2">We deserve the right to protect what's ours.</p>
-            <p className="text-slate-700">Not watch it be traded away to developers and distant councils.</p>
+            <p className="text-lg font-bold text-red-900 mb-2">Stoneclough, Prestolee, and Ringley deserve better.</p>
+            <p className="text-slate-700">Not being left to fend for themselves. Our volunteers do everything they can — but they are doing it without funding, without support, and without recognition.</p>
           </div>
         </div>
       </section>
@@ -337,17 +330,17 @@ export default function CampaignHome() {
               <div className="absolute top-0 right-0 w-64 h-64 bg-red-600 rounded-full blur-3xl opacity-10 transform translate-x-1/2 -translate-y-1/2"></div>
               <h2 className="text-4xl font-black uppercase mb-6 relative z-10">Join the Fight.</h2>
               <p className="text-blue-200 mb-8 text-lg relative z-10">
-                We have the data. We know the problems. Now we need your voice to demand real change.
+                Your voice directs this campaign. Help build a future where the Riverside Villages are not ignored.
               </p>
               <div className="space-y-4 relative z-10">
                  <div className="flex items-center gap-3 text-blue-100">
-                    <CheckCircle className="text-red-500" /> <span>Stop uncontrolled HMO development</span>
+                    <CheckCircle className="text-red-500" /> <span>Stop HMO creep and protect our character</span>
                  </div>
                  <div className="flex items-center gap-3 text-blue-100">
                     <CheckCircle className="text-red-500" /> <span>Demand honest, accountable politics</span>
                  </div>
                  <div className="flex items-center gap-3 text-blue-100">
-                    <CheckCircle className="text-red-500" /> <span>Protect our land and greenspace</span>
+                    <CheckCircle className="text-red-500" /> <span>Protect our greenspace and village identity</span>
                  </div>
               </div>
             </div>
@@ -415,9 +408,9 @@ export default function CampaignHome() {
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="HMOs Without Community Say-So">HMOs & Development</SelectItem>
-                          <SelectItem value="Honest, Accountable Politics">Honest Politics</SelectItem>
-                          <SelectItem value="Protect What's Ours">Community Protection</SelectItem>
+                          <SelectItem value="HMOs & Housing">HMOs & Housing</SelectItem>
+                          <SelectItem value="Honest Politics">Honest Politics</SelectItem>
+                          <SelectItem value="Community Protection">Community Protection</SelectItem>
                           <SelectItem value="All Three Issues">All Three Issues</SelectItem>
                         </SelectContent>
                       </Select>

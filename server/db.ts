@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertSupporter, InsertUser, supporters, users } from "../drizzle/schema";
+import { InsertSupporter, InsertUser, InsertIssue, InsertSignature, supporters, users, issues, signatures } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -112,4 +112,70 @@ export async function getAllSupporters() {
   }
 
   return await db.select().from(supporters);
+}
+
+/**
+ * Add a new community issue
+ */
+export async function addIssue(issue: InsertIssue) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  const result = await db.insert(issues).values(issue);
+  return result;
+}
+
+/**
+ * Get all issues, optionally filtered by category
+ */
+export async function getIssues(category?: string) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  if (category) {
+    return await db.select().from(issues).where(eq(issues.category, category as any));
+  }
+  return await db.select().from(issues);
+}
+
+/**
+ * Add a new signature to the SKCC Constitution
+ */
+export async function addSignature(signature: InsertSignature) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  const result = await db.insert(signatures).values(signature);
+  return result;
+}
+
+/**
+ * Get all signatures
+ */
+export async function getSignatures() {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.select().from(signatures);
+}
+
+/**
+ * Get signature count for SKCC
+ */
+export async function getSignatureCount() {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  const result = await db.select().from(signatures);
+  return result.length;
 }

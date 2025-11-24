@@ -36,3 +36,16 @@
 - [x] Update call-to-action buttons and messaging
 - [x] Test all sections and responsive design
 - [x] Push updated website to Git
+
+
+## New Features - Supabase Data Collection
+- [x] Update hero section with new refined copy
+- [x] Create "Report an Issue" page with Supabase integration
+- [x] Create "Join the SKCC" page for signature collection
+- [ ] Create "Shape Our Policy" page with community surveys
+- [ ] Create "Accountability" page with ward spending tracker
+- [ ] Create "SKCC Dashboard" with transparency metrics
+- [x] Update database schema with issues and signatures tables
+- [x] Add tRPC procedures for data collection
+- [x] Test all data collection forms
+- [ ] Push to Advance UK Git repository

@@ -1,4 +1,4 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import { int, mysqlEnum, mysqlTable, text, timestamp, varchar, boolean } from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -42,3 +42,40 @@ export const supporters = mysqlTable("supporters", {
 
 export type Supporter = typeof supporters.$inferSelect;
 export type InsertSupporter = typeof supporters.$inferInsert;
+
+/**
+ * Issues table for issue reporting
+ * Stores community-reported issues about housing, greenspace, safety, youth, and roads
+ */
+export const issues = mysqlTable("issues", {
+  id: int("id").autoincrement().primaryKey(),
+  location: varchar("location", { length: 255 }).notNull(),
+  category: mysqlEnum("category", ["Housing", "Greenspace", "Safety", "Youth", "Roads"]).notNull(),
+  description: text("description").notNull(),
+  impactLevel: mysqlEnum("impactLevel", ["Low", "Medium", "High", "Critical"]).default("Medium").notNull(),
+  photoUrl: varchar("photoUrl", { length: 512 }),
+  voterArea: varchar("voterArea", { length: 255 }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Issue = typeof issues.$inferSelect;
+export type InsertIssue = typeof issues.$inferInsert;
+
+/**
+ * Signatures table for SKCC Constitution
+ * Stores signatures and support for the Stoneclough Community Council
+ */
+export const signatures = mysqlTable("signatures", {
+  id: int("id").autoincrement().primaryKey(),
+  fullName: varchar("fullName", { length: 255 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  village: varchar("village", { length: 255 }).notNull(),
+  topIssue: varchar("topIssue", { length: 255 }),
+  signed: boolean("signed").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Signature = typeof signatures.$inferSelect;
+export type InsertSignature = typeof signatures.$inferInsert;
