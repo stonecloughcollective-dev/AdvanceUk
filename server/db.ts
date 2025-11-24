@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertSupporter, InsertUser, InsertIssue, InsertSignature, supporters, users, issues, signatures } from "../drizzle/schema";
+import { InsertSupporter, InsertUser, InsertIssue, InsertSignature, InsertSurvey, supporters, users, issues, signatures, surveys } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -178,4 +178,53 @@ export async function getSignatureCount() {
 
   const result = await db.select().from(signatures);
   return result.length;
+}
+
+
+/**
+ * Add a new survey response
+ */
+export async function addSurvey(survey: InsertSurvey) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  const result = await db.insert(surveys).values(survey);
+  return result;
+}
+
+/**
+ * Get all surveys
+ */
+export async function getSurveys() {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.select().from(surveys);
+}
+
+/**
+ * Get survey statistics for dashboard
+ */
+export async function getSurveyStats() {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  const allSurveys = await db.select().from(surveys);
+  
+  const housingHighPriority = allSurveys.filter(s => s.housingPriority === "Very High" || s.housingPriority === "High").length;
+  const greenspaceHighPriority = allSurveys.filter(s => s.greenspacePriority === "Very High" || s.greenspacePriority === "High").length;
+  const youthHighPriority = allSurveys.filter(s => s.youthPriority === "Very High" || s.youthPriority === "High").length;
+
+  return {
+    totalResponses: allSurveys.length,
+    housingHighPriority,
+    greenspaceHighPriority,
+    youthHighPriority,
+  };
 }

@@ -49,3 +49,17 @@
 - [x] Add tRPC procedures for data collection
 - [x] Test all data collection forms
 - [ ] Push to Advance UK Git repository
+
+
+## SKCC Features - Phase 2
+- [ ] Update database schema with surveys table
+- [ ] Add email notification system backend
+- [ ] Create tRPC procedures for surveys
+- [ ] Create tRPC procedures for email notifications
+- [ ] Build SKCC Constitution page
+- [ ] Build SKCC Dashboard with transparency metrics
+- [ ] Build Issue Reporting page with form and map view
+- [ ] Build Survey page with campaign questions
+- [ ] Implement email notifications for milestones
+- [ ] Test all new features
+- [ ] Push to Git

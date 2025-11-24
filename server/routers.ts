@@ -106,6 +106,32 @@ export const appRouter = router({
         
         return data || [];
       }),
+
+    stats: publicProcedure.query(async () => {
+      const { data, error } = await supabase
+        .from('issues')
+        .select('category');
+      
+      if (error) {
+        throw new Error(error.message);
+      }
+
+      const stats = {
+        Housing: 0,
+        Greenspace: 0,
+        Safety: 0,
+        Youth: 0,
+        Roads: 0,
+      };
+
+      (data || []).forEach((issue: any) => {
+        if (issue.category in stats) {
+          stats[issue.category as keyof typeof stats]++;
+        }
+      });
+
+      return stats;
+    }),
   }),
 
   signatures: router({
@@ -158,6 +184,74 @@ export const appRouter = router({
       }
       
       return count || 0;
+    }),
+  }),
+
+  surveys: router({
+    add: publicProcedure
+      .input(z.object({
+        email: z.string().email("Valid email is required"),
+        village: z.string().min(1, "Village is required"),
+        housingConcern: z.string().optional(),
+        housingPriority: z.enum(["Very High", "High", "Medium", "Low"]).optional(),
+        greenspaceConcern: z.string().optional(),
+        greenspacePriority: z.enum(["Very High", "High", "Medium", "Low"]).optional(),
+        youthConcern: z.string().optional(),
+        youthPriority: z.enum(["Very High", "High", "Medium", "Low"]).optional(),
+        additionalComments: z.string().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const { error } = await supabase
+          .from('surveys')
+          .insert({
+            email: input.email,
+            village: input.village,
+            housing_concern: input.housingConcern,
+            housing_priority: input.housingPriority,
+            greenspace_concern: input.greenspaceConcern,
+            greenspace_priority: input.greenspacePriority,
+            youth_concern: input.youthConcern,
+            youth_priority: input.youthPriority,
+            additional_comments: input.additionalComments,
+          });
+        
+        if (error) {
+          throw new Error(error.message);
+        }
+        
+        return { success: true };
+      }),
+    
+    list: publicProcedure.query(async () => {
+      const { data, error } = await supabase
+        .from('surveys')
+        .select('*')
+        .order('created_at', { ascending: false });
+      
+      if (error) {
+        throw new Error(error.message);
+      }
+      
+      return data || [];
+    }),
+
+    stats: publicProcedure.query(async () => {
+      const { data, error } = await supabase
+        .from('surveys')
+        .select('housing_priority, greenspace_priority, youth_priority');
+      
+      if (error) {
+        throw new Error(error.message);
+      }
+
+      const stats = {
+        totalResponses: data?.length || 0,
+        housingHighPriority: (data || []).filter((s: any) => s.housing_priority === "Very High" || s.housing_priority === "High").length,
+        greenspaceHighPriority: (data || []).filter((s: any) => s.greenspace_priority === "Very High" || s.greenspace_priority === "High").length,
+        youthHighPriority: (data || []).filter((s: any) => s.youth_priority === "Very High" || s.youth_priority === "High").length,
+      };
+
+      return stats;
     }),
   }),
 });

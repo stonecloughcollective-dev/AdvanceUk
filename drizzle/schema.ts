@@ -79,3 +79,25 @@ export const signatures = mysqlTable("signatures", {
 
 export type Signature = typeof signatures.$inferSelect;
 export type InsertSignature = typeof signatures.$inferInsert;
+
+/**
+ * Surveys table for community feedback
+ * Stores responses to campaign surveys on housing, greenspace, and youth
+ */
+export const surveys = mysqlTable("surveys", {
+  id: int("id").autoincrement().primaryKey(),
+  email: varchar("email", { length: 320 }).notNull(),
+  village: varchar("village", { length: 255 }).notNull(),
+  housingConcern: varchar("housingConcern", { length: 255 }),
+  housingPriority: mysqlEnum("housingPriority", ["Very High", "High", "Medium", "Low"]),
+  greenspaceConcern: varchar("greenspaceConcern", { length: 255 }),
+  greenspacePriority: mysqlEnum("greenspacePriority", ["Very High", "High", "Medium", "Low"]),
+  youthConcern: varchar("youthConcern", { length: 255 }),
+  youthPriority: mysqlEnum("youthPriority", ["Very High", "High", "Medium", "Low"]),
+  additionalComments: text("additionalComments"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Survey = typeof surveys.$inferSelect;
+export type InsertSurvey = typeof surveys.$inferInsert;
